@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teclas de Atalho · Guia para Iniciantes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #f4f7fc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      max-width: 1100px;
+      width: 100%;
+      background: white;
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 30, 0.25);
+      padding: 2rem 2rem 2.5rem;
+      transition: 0.2s ease;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #0b2b3d;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.3rem;
+    }
+
+    .subhead {
+      font-size: 1.1rem;
+      color: #2c5775;
+      background: #e2edf7;
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      margin-bottom: 1.8rem;
+    }
+
+    .intro {
+      background: #eef5fa;
+      border-radius: 1.8rem;
+      padding: 1.3rem 1.8rem;
+      margin-bottom: 2.2rem;
+      border-left: 6px solid #1f6e9c;
+      color: #153e55;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1.2rem;
+    }
+
+    .intro strong {
+      background: #1f6e9c;
+      color: white;
+      padding: 0.1rem 0.9rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+
+    .intro span {
+      font-weight: 500;
+    }
+
+    .tabela-wrapper {
+      overflow-x: auto;
+      border-radius: 1.5rem;
+      border: 1px solid #dde9f2;
+      background: #fafdff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+      min-width: 500px;
+    }
+
+    th {
+      background: #1f6e9c;
+      color: white;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 1rem 1.2rem;
+      text-align: left;
+      letter-spacing: 0.3px;
+    }
+
+    th:first-child {
+      border-radius: 1.5rem 0 0 0;
+    }
+
+    th:last-child {
+      border-radius: 0 1.5rem 0 0;
+    }
+
+    td {
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid #e2edf5;
+      color: #1b3b4e;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f0f7fe;
+    }
+
+    .atalho-tecla {
+      background: #e6f0f9;
+      padding: 0.25rem 0.8rem;
+      border-radius: 30px;
+      font-weight: 600;
+      color: #0d3b57;
+      display: inline-block;
+      font-size: 0.9rem;
+      letter-spacing: 0.2px;
+      border: 1px solid #c7dbe9;
+      white-space: nowrap;
+    }
+
+    .combinacao {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+
+    .descricao {
+      font-weight: 400;
+      color: #1d4a64;
+    }
+
+    .icone-extra {
+      display: inline-block;
+      background: #d7e5f1;
+      border-radius: 20px;
+      padding: 0.1rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1f5a7a;
+      margin-left: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      margin-top: 2.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.95rem;
+      color: #2d5d7a;
+      background: #e9f2f9;
+      padding: 0.9rem 1.8rem;
+      border-radius: 40px;
+    }
+
+    .footer-note p {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-note .dica {
+      background: #1f6e9c;
+      color: white;
+      padding: 0.1rem 1rem;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+
+    .btn-top {
+      background: white;
+      border: none;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #1a5779;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      border: 1px solid #bdd2e2;
+      transition: 0.1s;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-top:hover {
+      background: #dae9f5;
+      border-color: #7fa3be;
+    }
+
+    @media (max-width: 700px) {
+      .card {
+        padding: 1.5rem 1rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      th, td {
+        padding: 0.7rem 0.8rem;
+      }
+      .intro {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .footer-note {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .atalho-tecla {
+        font-size: 0.8rem;
+        padding: 0.15rem 0.6rem;
+      }
+    }
+
+    /* estilo extra para o símbolo de "windows" */
+    .win-key {
+      display: inline-block;
+      background: #1c3b4f;
+      color: white;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 8px;
+      margin: 0 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <h1>⌨️ Teclas de Atalho</h1>
+  <div class="subhead">⚡ Guia prático para iniciantes</div>
+
+  <div class="intro">
+    <strong>💡 Dica</strong>
+    <span>Use os atalhos abaixo para agilizar tarefas no dia a dia. 
+    Experimente um por vez e memorize os que mais usa.</span>
+    <span style="margin-left: auto; font-weight: 400; background: #cfe0ee; padding: 0.1rem 1rem; border-radius: 30px;">
+      🪟 Windows
+    </span>
+  </div>
+
+  <div class="tabela-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Atalho</th>
+          <th>Descrição</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Ctrl + C</span>
+            </div>
+          </td>
+          <td class="descricao">Copiar o item selecionado (texto, arquivo, pasta)</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Ctrl + V</span>
+            </div>
+          </td>
+          <td class="descricao">Colar o item que foi copiado/recortado</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Ctrl + X</span>
+            </div>
+          </td>
+          <td class="descricao">Recortar (move) o item selecionado</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Ctrl + Z</span>
+            </div>
+          </td>
+          <td class="descricao">Desfazer a última ação (voltar atrás)</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Ctrl + Y</span>
+            </div>
+          </td>
+          <td class="descricao">Refazer a ação desfeita (avançar)</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Ctrl + A</span>
+            </div>
+          </td>
+          <td class="descricao">Selecionar todos os itens da janela / documento</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Ctrl + F</span>
+            </div>
+          </td>
+          <td class="descricao">Abrir a ferramenta de busca (localizar)</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Ctrl + S</span>
+            </div>
+          </td>
+          <td class="descricao">Salvar o documento / arquivo atual</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Ctrl + P</span>
+            </div>
+          </td>
+          <td class="descricao">Abrir a janela de impressão</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Alt + Tab</span>
+            </div>
+          </td>
+          <td class="descricao">Alternar entre programas/janelas abertas</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Win + D</span>
+              <span class="icone-extra">(⊞ Win)</span>
+            </div>
+          </td>
+          <td class="descricao">Mostrar a área de trabalho (minimizar tudo)</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Win + E</span>
+              <span class="icone-extra">(⊞ Win)</span>
+            </div>
+          </td>
+          <td class="descricao">Abrir o Explorador de Arquivos (Meu Computador)</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Win + L</span>
+              <span class="icone-extra">(⊞ Win)</span>
+            </div>
+          </td>
+          <td class="descricao">Bloquear o computador (tela de login)</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Ctrl + Shift + Esc</span>
+            </div>
+          </td>
+          <td class="descricao">Abrir o Gerenciador de Tarefas</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">F2</span>
+            </div>
+          </td>
+          <td class="descricao">Renomear o arquivo/pasta selecionado</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Delete</span>
+            </div>
+          </td>
+          <td class="descricao">Enviar item para a Lixeira</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="combinacao">
+              <span class="atalho-tecla">Shift + Delete</span>
+            </div>
+          </td>
+          <td class="descricao">Excluir permanentemente (pula a lixeira)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-note">
+    <p>
+      <span class="dica">🔰 Iniciante</span>
+      <span>Comece com <strong>Ctrl+C, Ctrl+V, Ctrl+Z</strong> — são os mais usados!</span>
+    </p>
+    <p>
+      <span style="display: flex; gap: 0.3rem; align-items: center;">
+        <span style="background: #b8d2e5; padding: 0.1rem 0.7rem; border-radius: 30px;">⊞ Win</span> 
+        = tecla com logotipo do Windows
+      </span>
+      <button class="btn-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆ voltar ao topo</button>
+    </p>
+  </div>
+
+  <!-- pequeno lembrete visual -->
+  <div style="margin-top: 1.2rem; font-size: 0.85rem; color: #3a6a89; text-align: center; border-top: 1px dashed #c7dae8; padding-top: 1.2rem;">
+    ⭐ Pratique um atalho por dia — em pouco tempo será natural!
+  </div>
+</div>
+
+</body>
+</html>
